@@ -48,10 +48,10 @@
     .login-card {
       background: var(--card);
       width: 100%;
-      max-width: 460px;
-      border-radius: 16px;
+      max-width: 440px;
+      border-radius: 18px;
       padding: 28px 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
     }
 
     .badge-gov {
@@ -74,7 +74,45 @@
     .login-card p.subtitle {
       font-size: 14px;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+    }
+
+    .role-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .role-btn {
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 2px solid var(--primary);
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+
+    .role-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .role-btn.primary-filled {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .role-btn.primary-filled:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
     }
 
     .form-group {
@@ -156,35 +194,6 @@
       border: 1.5px solid var(--border);
     }
 
-    .quick-users {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-      font-size: 13px;
-    }
-
-    .quick-users-title {
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .chip-btn {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      cursor: pointer;
-      margin: 3px 3px 3px 0;
-      color: var(--text);
-    }
-
-    .chip-btn:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
     .topbar {
       background: var(--primary-dark);
       color: #fff;
@@ -210,8 +219,10 @@
     }
 
     .topbar .meta {
-      font-size: 13px;
-      opacity: 0.92;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-light);
+      margin-top: 2px;
     }
 
     .topbar-actions {
@@ -443,17 +454,32 @@
 
     .modal-box {
       background: #fff;
-      max-width: 480px;
+      max-width: 500px;
       width: 100%;
       border-radius: 16px;
       padding: 22px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      max-height: 88vh;
+      overflow-y: auto;
     }
 
     .modal-box h3 {
-      color: var(--accent);
+      color: var(--primary-dark);
       font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .pin-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       margin-bottom: 8px;
+      background: #f8fafc;
     }
 
     @media print {
@@ -468,31 +494,50 @@
 </head>
 <body>
 
-  <div id="loginScreen" class="login-wrapper">
+  <!-- ১ম পেজ: শুধু FPI এবং FWA নির্বাচন -->
+  <div id="roleSelectScreen" class="login-wrapper">
     <div class="login-card">
       <span class="badge-gov">শ্যামনগর উপজেলা • কৈখালী ইউনিয়ন</span>
       <h1>পরিবার পরিকল্পনা (ইনজেকটেবল) রিমাইন্ডার</h1>
-      <p class="subtitle">পরিবার কল্যাণ সহকারী ও পরিবার পরিকল্পনা পরিদর্শকের লগইন প্যানেল</p>
+      <p class="subtitle">লগইন করার জন্য আপনার পদবী নির্বাচন করুন</p>
 
-      <div class="form-group">
-        <label for="loginPhone">মোবাইল নম্বর (লগইন আইডি)</label>
-        <input type="tel" id="loginPhone" placeholder="যেমন: 01910330878" maxlength="15" />
-        <div id="loginError" class="error-msg hidden"></div>
-      </div>
-
-      <button type="button" class="btn btn-primary" onclick="handleLogin()">লগইন করুন</button>
-
-      <div class="quick-users">
-        <div class="quick-users-title">দ্রুত লগইন (কৈখালী ইউনিয়ন):</div>
-        <button type="button" class="chip-btn" onclick="quickFill('01916918855')">এডমিন: মোঃ আবু মুছা হায়দার</button>
-        <button type="button" class="chip-btn" onclick="quickFill('01910330878')">FWA: ইয়াসমিন আরা পারভীন</button>
-        <button type="button" class="chip-btn" onclick="quickFill('01721514699')">FWA: মোছাঃ মনিরা জামিলা</button>
-        <button type="button" class="chip-btn" onclick="quickFill('01914611751')">FWA: নূরজাহান খানম ইতি</button>
-        <button type="button" class="chip-btn" onclick="quickFill('01741535017')">FWA: সুষমা রানী গায়েন</button>
+      <div class="role-choice-list">
+        <button type="button" class="role-btn primary-filled" onclick="openRoleLogin('INSPECTOR')">
+          <span>FPI (Admin)</span>
+          <span>→</span>
+        </button>
+        <button type="button" class="role-btn" onclick="openRoleLogin('FWA')">
+          <span>FWA</span>
+          <span>→</span>
+        </button>
       </div>
     </div>
   </div>
 
+  <!-- ২য় পেজ: FPI (Admin Login) অথবা FWA Login + PIN -->
+  <div id="roleLoginScreen" class="login-wrapper hidden">
+    <div class="login-card">
+      <span class="badge-gov">শ্যামনগর উপজেলা • কৈখালী ইউনিয়ন</span>
+      <h1 id="roleLoginTitle">লগইন</h1>
+      <p class="subtitle" id="roleLoginSubtitle">মোবাইল নম্বর এবং গোপন PIN দিন</p>
+
+      <div class="form-group">
+        <label for="loginPhone">মোবাইল নম্বর (লগইন আইডি)</label>
+        <input type="tel" id="loginPhone" placeholder="যেমন: 01916918855" maxlength="15" />
+      </div>
+
+      <div class="form-group">
+        <label for="loginPin">PIN নম্বর</label>
+        <input type="password" id="loginPin" placeholder="আপনার PIN লিখুন" maxlength="8" />
+        <div id="loginError" class="error-msg hidden"></div>
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="handleLogin()">লগইন করুন</button>
+      <button type="button" class="btn btn-outline" style="width:100%; margin-top:10px;" onclick="backToRoleSelect()">← পেছনে ফিরে যান (FPI / FWA)</button>
+    </div>
+  </div>
+
+  <!-- ৩য় পেজ: লগইনের পর মূল অ্যাপ (নাম ও পদবী প্রদর্শনসহ) -->
   <div id="appScreen" class="hidden">
     <div class="topbar">
       <div class="topbar-inner">
@@ -501,6 +546,7 @@
           <div class="meta" id="userMeta"></div>
         </div>
         <div class="topbar-actions no-print">
+          <button type="button" id="adminPinBtn" class="btn btn-outline btn-sm hidden" onclick="openAdminPinModal()">🔑 PIN পরিবর্তন (Admin)</button>
           <button type="button" class="btn btn-warning btn-sm" onclick="openAlarmModal(true)">🔔 সকাল ৯:০০ AM অ্যালার্ম টেস্ট</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ প্রিন্ট</button>
           <button type="button" class="btn btn-danger btn-sm" onclick="logout()">লগআউট</button>
@@ -625,9 +671,10 @@
     </div>
   </div>
 
+  <!-- অ্যালার্ম মডাল -->
   <div id="alarmModal" class="modal-backdrop hidden">
     <div class="modal-box">
-      <h3>🔔 সকাল ৯:০০ AM নোটিফিকেশন অ্যালার্ট</h3>
+      <h3 style="color: var(--accent);">🔔 সকাল ৯:০০ AM নোটিফিকেশন অ্যালার্ট</h3>
       <p style="font-size:14px; color:var(--muted); margin-bottom:12px;">
         ইনজেকটেবল প্রয়োগের <strong>৮৫ তম দিন থেকে ৯০ তম দিন</strong> পর্যন্ত প্রতিদিন সকাল ৯:০০ টায় নিচের গ্রহীতাদের জন্য রিমাইন্ডার প্রদর্শিত হয়:
       </p>
@@ -638,19 +685,65 @@
     </div>
   </div>
 
+  <!-- শুধু Admin (FPI)-এর জন্য PIN পরিবর্তন মডাল -->
+  <div id="adminPinModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>🔑 PIN ব্যবস্থাপনা (শুধুমাত্র Admin / FPI)</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        সবার আলাদা PIN সংরক্ষিত আছে। শুধুমাত্র আপনি এখান থেকে যেকোনো কারও PIN পরিবর্তন করতে পারবেন।
+      </p>
+      <div id="adminPinList"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminPinModal()">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const USERS = [
-      { phone: "01916918855", name: "মোঃ আবু মুছা হায়দার", role: "INSPECTOR", designation: "পরিবার পরিকল্পনা পরিদর্শক (এডমিন)" },
-      { phone: "01910330878", name: "ইয়াসমিন আরা পারভীন", role: "FWA", designation: "পরিবার কল্যাণ সহকারী" },
-      { phone: "01721514699", name: "মোছাঃ মনিরা জামিলা", role: "FWA", designation: "পরিবার কল্যাণ সহকারী" },
-      { phone: "01914611751", name: "নূরজাহান খানম ইতি", role: "FWA", designation: "পরিবার কল্যাণ সহকারী" },
-      { phone: "01741535017", name: "সুষমা রানী গায়েন", role: "FWA", designation: "পরিবার কল্যাণ সহকারী" }
+    const DEFAULT_USERS = [
+      { phone: "01916918855", name: "মোঃ আবু মুছা হায়দার", role: "INSPECTOR", designation: "পরিবার পরিকল্পনা পরিদর্শক (FPI / এডমিন)", pin: "1234" },
+      { phone: "01910330878", name: "ইয়াসমিন আরা পারভীন", role: "FWA", designation: "পরিবার কল্যাণ সহকারী (FWA)", pin: "1111" },
+      { phone: "01721514699", name: "মোছাঃ মনিরা জামিলা", role: "FWA", designation: "পরিবার কল্যাণ সহকারী (FWA)", pin: "2222" },
+      { phone: "01914611751", name: "নূরজাহান খানম ইতি", role: "FWA", designation: "পরিবার কল্যাণ সহকারী (FWA)", pin: "3333" },
+      { phone: "01741535017", name: "সুষমা রানী গায়েন", role: "FWA", designation: "পরিবার কল্যাণ সহকারী (FWA)", pin: "4444" }
     ];
 
+    const USERS_STORAGE_KEY = "kaikhali_fp_users_pin_v1";
     const STORAGE_KEY = "kaikhali_fp_injectable_v1";
+
+    let USERS = [];
+
+    electedRole = null;
     let currentUser = null;
     let simDateStr = getTodayISO();
     let lastNotifiedKey = "";
+
+    function loadUsersFromStorage() {
+      try {
+        const raw = localStorage.getItem(USERS_STORAGE_KEY);
+        if (!raw) {
+          USERS = DEFAULT_USERS.map(u => ({ ...u }));
+          localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(USERS));
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          USERS = parsed;
+        } else {
+          USERS = DEFAULT_USERS.map(u => ({ ...u }));
+        }
+      } catch (e) {
+        USERS = DEFAULT_USERS.map(u => ({ ...u }));
+      }
+    }
+
+    function saveUsersToStorage() {
+      try {
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(USERS));
+      } catch (e) {
+        console.error("Failed to save users:", e);
+      }
+    }
 
     function getTodayISO() {
       const now = new Date();
@@ -716,11 +809,10 @@
           },
           {
             id: "rec-4",
-            fwaPhone: 
-             "01741535017",
+            fwaPhone: "01741535017",
             coupleNo: "KKH-04",
-            name: "পারভীন সুলতানা",
-            husbandName: "জাহাঙ্গীর আলম",
+            name: "তাসলিমা খাতুন",
+            husbandName: "সাইফুল ইসলাম",
             village: "পশ্চিম কৈখালী",
             injectionDate: daysOffsetISO(-92),
             phone: "01611000044",
@@ -729,16 +821,18 @@
             history: [daysOffsetISO(-92)]
           }
         ];
+
         localStorage.setItem(STORAGE_KEY, JSON.stringify(sampleData));
-      } catch (err) {
-        console.error(err);
+      } catch (e) {
+        console.error("Seed error:", e);
       }
     }
 
     function getRecipients() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch (err) {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
         return [];
       }
     }
@@ -746,64 +840,122 @@
     function saveRecipients(list) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (err) {
-        console.error(err);
+      } catch (e) {
+        alert("ডেটা সংরক্ষণ করা যায়নি।");
       }
     }
 
-    function normalizeDigits(str) {
-      const bn = "০১২৩৪৫৬৭৮৯";
-      return str.replace(/[০-৯]/g, ch => String(bn.indexOf(ch))).replace(/\D/g, "");
+    function openRoleLogin(role) {
+      selectedRole = role;
+      document.getElementById("roleSelectScreen").classList.add("hidden");
+      document.getElementById("roleLoginScreen").classList.remove("hidden");
+
+      const isAdmin = role === "INSPECTOR";
+      document.getElementById("roleLoginTitle").textContent = isAdmin ? "Admin Login (FPI)" : "FWA Login";
+      document.getElementById("roleLoginSubtitle").textContent = isAdmin
+        ? "এডমিন প্যানেলে প্রবেশ করতে মোবাইল নম্বর ও PIN দিন"
+        : "FWA অ্যাকাউন্টে প্রবেশ করতে মোবাইল নম্বর ও PIN দিন";
+      document.getElementById("loginPhone").value = "";
+      document.getElementById("loginPin").value = "";
+      document.getElementById("loginError").classList.add("hidden");
     }
 
-    function quickFill(phone) {
-      document.getElementById("loginPhone").value = phone;
-      handleLogin();
+    function backToRoleSelect() {
+      selectedRole = null;
+      document.getElementById("roleLoginScreen").classList.add("hidden");
+      document.getElementById("roleSelectScreen").classList.remove("hidden");
     }
 
     function handleLogin() {
-      const rawPhone = normalizeDigits(document.getElementById("loginPhone").value.trim());
+      loadUsersFromStorage();
+      const phoneInput = document.getElementById("loginPhone").value.trim();
+      const pinInput = document.getElementById("loginPin").value.trim();
       const errEl = document.getElementById("loginError");
-      const found = USERS.find(u => u.phone === rawPhone);
 
-      if (!found) {
-        errEl.textContent = "দুঃখিত! এই নম্বরটি কৈখালী ইউনিয়নের নিবন্ধিত FWA বা পরিদর্শকের তালিকায় নেই।";
+      const matched = USERS.find(
+        u => u.role === selectedRole && u.phone === phoneInput && u.pin === pinInput
+      );
+
+      if (!matched) {
+        errEl.textContent = "মোবাইল নম্বর বা PIN সঠিক নয়।";
         errEl.classList.remove("hidden");
         return;
       }
 
       errEl.classList.add("hidden");
-      currentUser = found;
-      document.getElementById("loginScreen").classList.add("hidden");
+      currentUser = matched;
+
+      document.getElementById("roleLoginScreen").classList.add("hidden");
       document.getElementById("appScreen").classList.remove("hidden");
 
-      document.getElementById("userMeta").textContent =
-        `${currentUser.name} (${currentUser.designation}) • মোবাইল: ${currentUser.phone}`;
-
       const isInspector = currentUser.role === "INSPECTOR";
+      document.getElementById("userMeta").textContent =
+        `নাম: ${currentUser.name} | পদবী: ${currentUser.designation} | মোবাইল: ${currentUser.phone}`;
+
+      document.getElementById("adminPinBtn").classList.toggle("hidden", !isInspector);
       document.getElementById("inspectorPanel").classList.toggle("hidden", !isInspector);
       document.getElementById("registrationPanel").classList.toggle("hidden", isInspector);
 
       const fwaFilter = document.getElementById("fwaFilter");
-      fwaFilter.classList.toggle("hidden", !isInspector);
       if (isInspector) {
+        fwaFilter.classList.remove("hidden");
         fwaFilter.innerHTML = `<option value="ALL">সকল FWA</option>` +
           USERS.filter(u => u.role === "FWA")
-            .map(u => `<option value="${u.phone}">${u.name}</option>`)
+            .map(f => `<option value="${f.phone}">${f.name}</option>`)
             .join("");
+      } else {
+        fwaFilter.classList.add("hidden");
+        fwaFilter.value = "ALL";
       }
 
       document.getElementById("simDateInput").value = simDateStr;
-      document.getElementById("injDate").value = simDateStr;
+      document.getElementById("injDate").value = getTodayISO();
       renderApp();
-      checkMorningAlarm(false);
+      checkMorningReminder();
     }
 
     function logout() {
       currentUser = null;
-      document.getElementById("loginPhone").value = "";
+      selectedRole = null;
       document.getElementById("appScreen").classList.add("hidden");
-      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("roleLoginScreen").classList.add("hidden");
+      document.getElementById("roleSelectScreen").classList.remove("hidden");
+    }
+
+    function openAdminPinModal() {
+      if (!currentUser || currentUser.role !== "INSPECTOR") return;
+      loadUsersFromStorage();
+      const container = document.getElementById("adminPinList");
+      container.innerHTML = USERS.map((u, idx) => `
+        <div class="pin-row">
+          <div>
+            <strong>${u.name}</strong>
+            <div style="font-size:12px; color:var(--muted);">${u.role === "INSPECTOR" ? "FPI (Admin)" : "FWA"} • ${u.phone}</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="text" id="pinInput_${idx}" value="${u.pin}" maxlength="8" style="width:90px; padding:6px 8px; font-size:14px;" />
+            <button type="button" class="btn btn-success btn-sm" onclick="saveSinglePin(${idx})">সেভ</button>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("adminPinModal").classList.remove("hidden");
+    }
+
+    function saveSinglePin(index) {
+      if (!currentUser || currentUser.role !== "INSPECTOR") return;
+      const input = document.getElementById(`pinInput_${index}`);
+      const newPin = input.value.trim();
+      if (newPin.length < 4) {
+        alert("PIN অন্তত ৪ সংখ্যার হতে হবে।");
+        return;
+      }
+      USERS[index].pin = newPin;
+      saveUsersToStorage();
+      alert(`${USERS[index].name}-এর নতুন PIN সংরক্ষণ করা হয়েছে।`);
+    }
+
+    function closeAdminPinModal() {
+      document.getElementById("adminPinModal").classList.add("hidden");
     }
 
     function changeSimDate(val) {
@@ -811,7 +963,7 @@
       simDateStr = val;
       lastNotifiedKey = "";
       renderApp();
-      checkMorningAlarm(false);
+      checkMorningReminder();
     }
 
     function resetSimDate() {
@@ -819,100 +971,87 @@
       document.getElementById("simDateInput").value = simDateStr;
       lastNotifiedKey = "";
       renderApp();
-      checkMorningAlarm(false);
+      checkMorningReminder();
     }
 
-    function calculateDaysElapsed(injectionDateStr, refDateStr) {
-      const start = new Date(injectionDateStr + "T00:00:00");
-      const now = new Date(refDateStr + "T00:00:00");
-      return Math.floor((now - start) / (1000 * 60 * 60 * 24));
+    function calcDaysElapsed(injDateStr, refDateStr) {
+      const a = new Date(injDateStr + "T00:00:00");
+      const b = new Date(refDateStr + "T00:00:00");
+      const diffMs = b - a;
+      return Math.floor(diffMs / (1000 * 60 * 60 * 24));
     }
 
     function getStatusInfo(days) {
       if (days >= 85 && days <= 90) {
-        return {
-          code: "DUE_85_90",
-          label: `৮৫–৯০ দিন রিমাইন্ডার (${days} তম দিন)`,
-          pillClass: "pill-due",
-          cardClass: "due-window"
-        };
+        return { code: "DUE_85_90", label: `${days} তম দিন • রিমাইন্ডার (৮৫–৯০ দিন)`, pillClass: "pill-due", cardClass: "due-window" };
+      } else if (days > 90) {
+        return { code: "OVERDUE", label: `${days} তম দিন • ৯০ দিন অতিক্রান্ত`, pillClass: "pill-overdue", cardClass: "overdue" };
+      } else {
+        return { code: "SAFE", label: `${days} তম দিন • স্বাভাবিক (০–৮৪ দিন)`, pillClass: "pill-ok", cardClass: "" };
       }
-      if (days > 90) {
-        return {
-          code: "OVERDUE",
-          label: `৯০ দিন অতিক্রান্ত (${days} দিন)`,
-          pillClass: "pill-overdue",
-          cardClass: "overdue"
-        };
-      }
-      return {
-        code: "SAFE",
-        label: `স্বাভাবিক (${days} দিন অতিবাহিত)`,
-        pillClass: "pill-ok",
-        cardClass: ""
-      };
     }
 
     function addRecipient(e) {
       e.preventDefault();
       if (!currentUser || currentUser.role !== "FWA") return;
 
-      const injDate = document.getElementById("injDate").value;
-      const newItem = {
-        id: "rec-" + Date.now(),
-        fwaPhone: currentUser.phone,
-        coupleNo: document.getElementById("coupleNo").value.trim(),
-        name: document.getElementById("recName").value.trim(),
-        husbandName: document.getElementById("husbandName").value.trim(),
-        village: document.getElementById("village").value.trim(),
-        injectionDate: injDate,
-        phone: document.getElementById("recPhone").value.trim(),
-        childrenCount: Number(document.getElementById("childrenCount").value),
-        doseCount: 1,
-        history: [injDate]
-      };
+      const coupleNo = document.getElementById("coupleNo").value.trim();
+      const name = document.getElementById("recName").value.trim();
+      const husbandName = document.getElementById("husbandName").value.trim();
+      const village = document.getElementById("village").value.trim();
+      const injectionDate = document.getElementById("injDate").value;
+      const phone = document.getElementById("recPhone").value.trim();
+      const childrenCount = parseInt(document.getElementById("childrenCount").value, 10);
 
       const list = getRecipients();
-      list.unshift(newItem);
-      saveRecipients(list);
-      document.getElementById("regForm").reset();
-      document.getElementById("injDate").value = simDateStr;
-      renderApp();
-      alert("গ্রহীতার তথ্য সফলভাবে নিবন্ধন করা হয়েছে।");
-    }
-
-    function recordNextDose(id) {
-      const newDate = prompt("দ্বিতীয়/পরবর্তী ইনজেকটেবল প্রয়োগের তারিখ লিখুন (YYYY-MM-DD):", simDateStr);
-      if (!newDate) return;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(newDate)) {
-        alert("সঠিক তারিখ ফরম্যাট ব্যবহার করুন (যেমন: 2026-12-13)");
-        return;
-      }
-
-      const list = getRecipients().map(item => {
-        if (item.id === id) {
-          const hist = Array.isArray(item.history) ? item.history : [item.injectionDate];
-          hist.push(newDate);
-          return {
-            ...item,
-            injectionDate: newDate,
-            doseCount: (item.doseCount || 1) + 1,
-            history: hist
-          };
-        }
-        return item;
+      list.unshift({
+        id: "rec-" + Date.now(),
+        fwaPhone: currentUser.phone,
+        coupleNo,
+        name,
+        husbandName,
+        village,
+        injectionDate,
+        phone,
+        childrenCount,
+        doseCount: 1,
+        history: [injectionDate]
       });
 
       saveRecipients(list);
+      document.getElementById("regForm").reset();
+      document.getElementById("injDate").value = getTodayISO();
       renderApp();
-      alert("পরবর্তী ডোজের তারিখ সংরক্ষণ করা হয়েছে। এখন এই তারিখ থেকে ৮৫–৯০ তম দিনে পুনরায় নোটিফিকেশন আসবে।");
+      alert("নতুন ইনজেকটেবল গ্রহীতা সফলভাবে নিবন্ধন করা হয়েছে।");
+    }
+
+    function markNextDose(id) {
+      const list = getRecipients();
+      const idx = list.findIndex(r => r.id === id);
+      if (idx === -1) return;
+
+      const doseDate = simDateStr;
+      list[idx].injectionDate = doseDate;
+      list[idx].doseCount = (list[idx].doseCount || 1) + 1;
+      list[idx].history = list[idx].history || [];
+      list[idx].history.push(doseDate);
+
+      saveRecipients(list);
+      renderApp();
     }
 
     function deleteRecipient(id) {
       if (!confirm("আপনি কি এই গ্রহীতার তথ্য মুছে ফেলতে চান?")) return;
-      const list = getRecipients().filter(item => item.id !== id);
+      const list = getRecipients().filter(r => r.id !== id);
       saveRecipients(list);
       renderApp();
+    }
+
+    function getVisibleRecipients() {
+      const all = getRecipients();
+      if (!currentUser) return [];
+      if (currentUser.role === "INSPECTOR") return all;
+      return all.filter(r => r.fwaPhone === currentUser.phone);
     }
 
     function getFwaName(phone) {
@@ -921,23 +1060,21 @@
     }
 
     function renderApp() {
-      if (!currentUser) return;
       document.getElementById("activeDateDisplay").textContent = simDateStr;
+      const baseList = getVisibleRecipients();
 
-      const all = getRecipients();
-      const scoped = currentUser.role === "INSPECTOR"
-        ? all
-        : all.filter(item => item.fwaPhone === currentUser.phone);
+      let total = baseList.length;
+      let dueCount = 0;
+      let overdueCount = 0;
+      let safeCount = 0;
+      const dueRecipients = [];
 
-      let dueCount = 0, overdueCount = 0, safeCount = 0;
-      const dueItems = [];
-
-      scoped.forEach(item => {
-        const days = calculateDaysElapsed(item.injectionDate, simDateStr);
+      baseList.forEach(r => {
+        const days = calcDaysElapsed(r.injectionDate, simDateStr);
         const st = getStatusInfo(days);
         if (st.code === "DUE_85_90") {
           dueCount++;
-          dueItems.push({ ...item, days });
+          dueRecipients.push({ ...r, days });
         } else if (st.code === "OVERDUE") {
           overdueCount++;
         } else {
@@ -945,58 +1082,61 @@
         }
       });
 
-      document.getElementById("statTotal").textContent = scoped.length;
+      document.getElementById("statTotal").textContent = total;
       document.getElementById("statDue").textContent = dueCount;
       document.getElementById("statOverdue").textContent = overdueCount;
       document.getElementById("statSafe").textContent = safeCount;
 
-      const banner = document.getElementById("alertBanner");
+      const alertBanner = document.getElementById("alertBanner");
       const alertList = document.getElementById("alertList");
-      if (dueItems.length > 0) {
-        banner.classList.remove("hidden");
-        alertList.innerHTML = dueItems.map(d =>
-          `<li><strong>${d.name}</strong> (দম্পতি নং: ${d.coupleNo}, গ্রাম: ${d.village}, ফোন: ${d.phone}) — আজ <strong>${d.days} তম দিন</strong> (প্রয়োগ: ${d.injectionDate}, ডোজ #${d.doseCount || 1})</li>`
+      if (dueRecipients.length > 0) {
+        alertBanner.classList.remove("hidden");
+        alertList.innerHTML = dueRecipients.map(r =>
+          `<li><strong>${r.name}</strong> (দম্পতি নং: ${r.coupleNo}, গ্রাম: ${r.village}, মোবাইল: ${r.phone}) — আজ <strong>${r.days} তম দিন</strong> (FWA: ${getFwaName(r.fwaPhone)})</li>`
         ).join("");
       } else {
-        banner.classList.add("hidden");
+        alertBanner.classList.add("hidden");
+        alertList.innerHTML = "";
       }
 
-      if (currentUser.role === "INSPECTOR") {
+      if (currentUser && currentUser.role === "INSPECTOR") {
+        const allRec = getRecipients();
         const fwas = USERS.filter(u => u.role === "FWA");
-        document.getElementById("inspectorTableBody").innerHTML = fwas.map((fwa, idx) => {
-          const rows = all.filter(r => r.fwaPhone === fwa.phone);
-          const fDue = rows.filter(r => {
-            const d = calculateDaysElapsed(r.injectionDate, simDateStr);
+        const tbody = document.getElementById("inspectorTableBody");
+        tbody.innerHTML = fwas.map((fwa, i) => {
+          const mine = allRec.filter(r => r.fwaPhone === fwa.phone);
+          const d85_90 = mine.filter(r => {
+            const d = calcDaysElapsed(r.injectionDate, simDateStr);
             return d >= 85 && d <= 90;
           }).length;
-          const fOver = rows.filter(r => calculateDaysElapsed(r.injectionDate, simDateStr) > 90).length;
+          const over90 = mine.filter(r => calcDaysElapsed(r.injectionDate, simDateStr) > 90).length;
 
           return `
             <tr>
-              <td>${idx + 1}</td>
+              <td>${i + 1}</td>
               <td><strong>${fwa.name}</strong></td>
               <td>${fwa.phone}</td>
-              <td>${rows.length}</td>
-              <td><span class="status-pill ${fDue > 0 ? 'pill-due' : 'pill-ok'}">${fDue}</span></td>
-              <td><span class="status-pill ${fOver > 0 ? 'pill-overdue' : 'pill-ok'}">${fOver}</span></td>
+              <td>${mine.length}</td>
+              <td><span class="status-pill ${d85_90 > 0 ? "pill-due" : "pill-ok"}">${d85_90}</span></td>
+              <td><span class="status-pill ${over90 > 0 ? "pill-overdue" : "pill-ok"}">${over90}</span></td>
             </tr>
           `;
         }).join("");
       }
 
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const statusFilter = document.getElementById("statusFilter").value;
       const fwaFilter = document.getElementById("fwaFilter").value;
 
-      const filtered = scoped.filter(item => {
-        const days = calculateDaysElapsed(item.injectionDate, simDateStr);
+      const filtered = baseList.filter(r => {
+        const days = calcDaysElapsed(r.injectionDate, simDateStr);
         const st = getStatusInfo(days);
 
         if (statusFilter !== "ALL" && st.code !== statusFilter) return false;
-        if (currentUser.role === "INSPECTOR" && fwaFilter !== "ALL" && item.fwaPhone !== fwaFilter) return false;
+        if (currentUser.role === "INSPECTOR" && fwaFilter !== "ALL" && r.fwaPhone !== fwaFilter) return false;
 
         if (q) {
-          const hay = `${item.coupleNo} ${item.name} ${item.husbandName} ${item.village} ${item.phone}`.toLowerCase();
+          const hay = `${r.name} ${r.husbandName} ${r.coupleNo} ${r.village} ${r.phone}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1004,78 +1144,67 @@
 
       const listEl = document.getElementById("recipientList");
       if (filtered.length === 0) {
-        listEl.innerHTML = `<p style="color:var(--muted); text-align:center; padding:20px;">কোনো গ্রহীতার তথ্য পাওয়া যায়নি।</p>`;
+        listEl.innerHTML = `<p style="color:var(--muted); font-size:14px; padding:12px 0;">কোনো গ্রহীতার তথ্য পাওয়া যায়নি।</p>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map(item => {
-        const days = calculateDaysElapsed(item.injectionDate, simDateStr);
+      listEl.innerHTML = filtered.map(r => {
+        const days = calcDaysElapsed(r.injectionDate, simDateStr);
         const st = getStatusInfo(days);
-        const histText = Array.isArray(item.history) && item.history.length > 0
-          ? item.history.map((dt, i) => `ডোজ-${i + 1}: ${dt}`).join(" | ")
-          : `প্রয়োগ: ${item.injectionDate}`;
+        const histText = (r.history && r.history.length)
+          ? r.history.map((dt, idx) => `ডোজ-${idx + 1}: ${dt}`).join(" | ")
+          : `ডোজ-১: ${r.injectionDate}`;
 
         return `
           <div class="recipient-card ${st.cardClass}">
             <div class="card-top">
               <div>
-                <strong style="font-size:16px;">${item.name}</strong>
-                <span style="color:var(--muted); font-size:13px;">(দম্পতি নং: ${item.coupleNo} • ${item.doseCount || 1}তম ডোজ)</span>
+                <strong style="font-size:16px;">${r.name}</strong>
+                <span style="font-size:13px; color:var(--muted); margin-left:6px;">(দম্পতি নং: ${r.coupleNo})</span>
               </div>
               <span class="status-pill ${st.pillClass}">${st.label}</span>
             </div>
 
             <div class="info-grid">
-              <div class="info-item"><span>স্বামীর নাম:</span> <strong>${item.husbandName}</strong></div>
-              <div class="info-item"><span>গ্রাম:</span> <strong>${item.village}</strong></div>
-              <div class="info-item"><span>সর্বশেষ প্রয়োগ:</span> <strong>${item.injectionDate}</strong></div>
-              <div class="info-item"><span>মোবাইল:</span> <strong>${item.phone}</strong></div>
-              <div class="info-item"><span>সন্তান সংখ্যা:</span> <strong>${item.childrenCount} জন</strong></div>
-              <div class="info-item"><span>FWA:</span> <strong>${getFwaName(item.fwaPhone)}</strong></div>
+              <div class="info-item"><span>স্বামীর নাম:</span> <strong>${r.husbandName}</strong></div>
+              <div class="info-item"><span>গ্রাম:</span> <strong>${r.village}</strong></div>
+              <div class="info-item"><span>প্রয়োগের তারিখ:</span> <strong>${r.injectionDate}</strong></div>
+              <div class="info-item"><span>মোবাইল:</span> <strong>${r.phone}</strong></div>
+              <div class="info-item"><span>সন্তান সংখ্যা:</span> <strong>${r.childrenCount} জন</strong></div>
+              <div class="info-item"><span>মোট ডোজ:</span> <strong>${r.doseCount || 1} টি</strong></div>
             </div>
 
-            <div class="history-box">ইতিহাস: ${histText}</div>
+            ${currentUser.role === "INSPECTOR" ? `<div style="font-size:13px; color:var(--primary-dark); margin-bottom:8px;"><strong>দায়িত্বপ্রাপ্ত FWA:</strong> ${getFwaName(r.fwaPhone)}</div>` : ""}
 
-            ${currentUser.role === "FWA" ? `
-              <div class="card-actions no-print">
-                <button type="button" class="btn btn-success btn-sm" onclick="recordNextDose('${item.id}')">💉 নতুন ডোজ প্রয়োগ করুন</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRecipient('${item.id}')">মুছুন</button>
-              </div>
-            ` : ""}
+            <div class="history-box">🕒 প্রয়োগের ইতিহাস: ${histText}</div>
+
+            <div class="card-actions no-print">
+              <button type="button" class="btn btn-success btn-sm" onclick="markNextDose('${r.id}')">💉 পরবর্তী ডোজ সম্পন্ন (${simDateStr})</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteRecipient('${r.id}')">🗑️ মুছুন</button>
+            </div>
           </div>
         `;
       }).join("");
     }
 
-    function openAlarmModal(isManualTest) {
-      if (!currentUser) return;
-      const all = getRecipients();
-      const scoped = currentUser.role === "INSPECTOR"
-        ? all
-        : all.filter(item => item.fwaPhone === currentUser.phone);
+    function openAlarmModal(forceShow = false) {
+      const due = getVisibleRecipients().filter(r => {
+        const d = calcDaysElapsed(r.injectionDate, simDateStr);
+        return d >= 85 && d <= 90;
+      });
 
-      const due = scoped
-        .map(item => ({ ...item, days: calculateDaysElapsed(item.injectionDate, simDateStr) }))
-        .filter(item => item.days >= 85 && item.days <= 90);
-
-      const box = document.getElementById("alarmModalContent");
+      const content = document.getElementById("alarmModalContent");
       if (due.length === 0) {
-        box.innerHTML = `<p>আজকের কার্যকর তারিখ (<strong>${simDateStr}</strong>) অনুযায়ী ৮৫ থেকে ৯০ তম দিনে থাকা কোনো গ্রহীতা নেই। (৮৫–৯০ তম দিন যাচাই করতে উপরের তারিখ পরিবর্তন করে দেখতে পারেন)।</p>`;
+        content.innerHTML = `<p style="color:var(--muted);">কার্যকর তারিখ (${simDateStr}) অনুযায়ী ৮৫ থেকে ৯০ তম দিনে কোনো গ্রহীতা নেই।</p>`;
       } else {
-        box.innerHTML = due.map(d => `
-          <div style="padding:8px 10px; border:1px solid #fcd34d; background:#fffbeb; border-radius:8px; margin-bottom:8px;">
-            <strong>${d.name}</strong> (দম্পতি: ${d.coupleNo}) — <strong>${d.days} তম দিন</strong><br/>
-            গ্রাম: ${d.village} | মোবাইল: ${d.phone} | FWA: ${getFwaName(d.fwaPhone)}
-          </div>
-        `).join("");
+        content.innerHTML = `<ul style="margin-left:18px;">` + due.map(r => {
+          const d = calcDaysElapsed(r.injectionDate, simDateStr);
+          return `<li style="margin-bottom:6px;"><strong>${r.name}</strong> (${r.coupleNo}) — <strong>${d} তম দিন</strong>, গ্রাম: ${r.village}, ফোন: ${r.phone}</li>`;
+        }).join("") + `</ul>`;
       }
 
-      document.getElementById("alarmModal").classList.remove("hidden");
-
-      if ("Notification" in window && Notification.permission === "granted" && due.length > 0 && !isManualTest) {
-        new Notification("সকাল ৯:০০ AM — ইনজেকটেবল রিমাইন্ডার", {
-          body: `${due.length} জন গ্রহীতার ৮৫–৯০ তম দিনের ফলোআপ/ডোজ রিমাইন্ডার রয়েছে।`
-        });
+      if (forceShow || due.length > 0) {
+        document.getElementById("alarmModal").classList.remove("hidden");
       }
     }
 
@@ -1083,26 +1212,20 @@
       document.getElementById("alarmModal").classList.add("hidden");
     }
 
-    function checkMorningAlarm(autoTrigger) {
+    function checkMorningReminder() {
       if (!currentUser) return;
       const now = new Date();
-      const isNineAM = now.getHours() === 9 && now.getMinutes() === 0;
-      const key = `${simDateStr}-${currentUser.phone}`;
-
-      if (autoTrigger && isNineAM && lastNotifiedKey !== key) {
+      const key = `${currentUser.phone}_${simDateStr}`;
+      if (now.getHours() === 9 && now.getMinutes() === 0 && lastNotifiedKey !== key) {
         lastNotifiedKey = key;
         openAlarmModal(false);
       }
     }
 
-    try {
-      if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().catch(() => {});
-      }
-    } catch (err) {}
+    setInterval(checkMorningReminder, 30000);
 
+    loadUsersFromStorage();
     seedInitialData();
-    setInterval(() => checkMorningAlarm(true), 30000);
   </script>
 </body>
 </html>
