@@ -3,116 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>কৈখালী পরিবার পরিকল্পনা — ইনজেকটেবল রিমাইন্ডার</title>
+  <title>কৈখালী পরিবার পরিকল্পনা ইনজেকটেবল রিমাইন্ডার</title>
   <style>
     :root {
       --primary: #0f766e;
       --primary-dark: #115e59;
       --primary-light: #ccfbf1;
-      --accent: #d97706;
-      --accent-light: #fef3c7;
-      --danger: #dc2626;
-      --danger-light: #fee2e2;
-      --success: #15803d;
-      --success-light: #dcfce7;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif;
     }
 
     body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       padding-bottom: 40px;
     }
 
-    .login-wrapper {
+    .hidden {
+      display: none !important;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .auth-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      padding: 20px;
     }
 
-    .login-card {
-      background: var(--card);
+    .auth-card {
       width: 100%;
       max-width: 440px;
-      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 28px 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
     }
 
-    .badge-gov {
+    .auth-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .auth-badge {
       display: inline-block;
       background: var(--primary-light);
       color: var(--primary-dark);
+      font-size: 12px;
       font-weight: 700;
-      font-size: 13px;
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
 
-    .login-card h1 {
-      font-size: 21px;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
+    .auth-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
     }
 
-    .login-card p.subtitle {
-      font-size: 14px;
+    .auth-subtitle {
+      font-size: 13px;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-top: 4px;
     }
 
-    .role-choice-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 8px;
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
     .role-btn {
       width: 100%;
-      padding: 18px 20px;
-      border-radius: 14px;
-      border: 2px solid var(--primary);
-      background: #f8fafc;
-      color: var(--primary-dark);
-      font-size: 20px;
-      font-weight: 700;
+      text-align: left;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
       cursor: pointer;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      transition: 0.2s;
+      align-items: center;
+      transition: 0.15s ease;
+      font-family: inherit;
     }
 
     .role-btn:hover {
-      background: var(--primary);
-      color: #fff;
+      border-color: var(--primary);
+      background: #f0fdfa;
     }
 
-    .role-btn.primary-filled {
-      background: var(--primary);
-      color: #fff;
+    .role-btn-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
     }
 
-    .role-btn.primary-filled:hover {
-      background: var(--primary-dark);
-      border-color: var(--primary-dark);
+    .role-btn-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .form-group {
@@ -121,7 +180,7 @@
 
     label {
       display: block;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       margin-bottom: 5px;
       color: var(--text);
@@ -129,10 +188,11 @@
 
     input, select {
       width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
       background: #fff;
       color: var(--text);
     }
@@ -140,58 +200,16 @@
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
     }
 
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      width: 100%;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 13px;
+    .error-msg {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      padding: 8px 12px;
       border-radius: 8px;
-    }
-
-    .btn-warning {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1.5px solid var(--border);
+      font-size: 13px;
+      margin-bottom: 12px;
     }
 
     .topbar {
@@ -200,29 +218,28 @@
       padding: 14px 18px;
       position: sticky;
       top: 0;
-      z-index: 40;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .topbar-inner {
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
     }
 
-    .topbar h2 {
-      font-size: 18px;
+    .topbar-title {
+      font-size: 17px;
+      font-weight: 700;
     }
 
-    .topbar .meta {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--primary-light);
-      margin-top: 2px;
+    .topbar-meta {
+      font-size: 12px;
+      opacity: 0.92;
     }
 
     .topbar-actions {
@@ -233,118 +250,136 @@
     }
 
     .container {
-      max-width: 1160px;
-      margin: 18px auto;
+      max-width: 1120px;
+      margin: 18px auto 0;
       padding: 0 14px;
     }
 
-    .alert-banner {
-      background: var(--accent-light);
-      border: 1.5px solid #f59e0b;
-      border-left: 6px solid var(--accent);
+    .sim-bar {
+      background: #fff;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
-    .alert-banner h3 {
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sim-controls input[type="date"] {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .alert-banner {
+      background: var(--warn-bg);
+      border: 1px solid #fcd34d;
+      border-left: 5px solid var(--warn);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .alert-banner-title {
+      font-weight: 700;
       color: #92400e;
-      font-size: 16px;
       margin-bottom: 6px;
+      font-size: 15px;
     }
 
     .alert-list {
       margin-left: 18px;
-      font-size: 14px;
+      font-size: 13px;
       color: #78350f;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
 
     .stat-card {
       background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
-      border: 1px solid var(--border);
     }
 
-    .stat-card .label {
-      font-size: 13px;
+    .stat-label {
+      font-size: 12px;
       color: var(--muted);
+      font-weight: 600;
     }
 
-    .stat-card .value {
+    .stat-value {
       font-size: 24px;
       font-weight: 700;
-      color: var(--primary-dark);
-      margin-top: 2px;
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 370px 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
+      margin-top: 4px;
     }
 
     .panel {
       background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .panel h3 {
-      font-size: 17px;
-      color: var(--primary-dark);
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
       margin-bottom: 14px;
       padding-bottom: 8px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .form-grid-2 {
+    .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
     }
 
     .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
 
+    .recipient-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
     .recipient-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--ok);
       border-radius: 12px;
       padding: 14px 16px;
-      margin-bottom: 12px;
-      transition: 0.15s;
+      background: #fff;
     }
 
     .recipient-card.due-window {
-      background: #fffbeb;
-      border-color: #f59e0b;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.14);
+      border-left-color: var(--warn);
+      background: #fffdf7;
     }
 
     .recipient-card.overdue {
-      background: #fef2f2;
-      border-color: #ef4444;
+      border-left-color: var(--danger);
+      background: #fffafa;
     }
 
     .card-top {
@@ -353,76 +388,74 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .status-pill {
-      font-size: 12px;
-      font-weight: 700;
+      display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-    }
-
-    .pill-due {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .pill-overdue {
-      background: var(--danger);
-      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .pill-ok {
-      background: var(--success-light);
-      color: var(--success);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .pill-due {
+      background: var(--warn-bg);
+      color: #b45309;
+    }
+
+    .pill-overdue {
+      background: var(--danger-bg);
+      color: var(--danger);
     }
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 6px 12px;
-      font-size: 14px;
-      margin: 8px 0 12px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px 14px;
+      font-size: 13px;
+      margin-bottom: 10px;
     }
 
     .info-item span {
       color: var(--muted);
-      font-size: 13px;
+    }
+
+    .history-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #334155;
+      margin-bottom: 10px;
     }
 
     .card-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed #e2e8f0;
-    }
-
-    .history-box {
-      margin-top: 10px;
-      background: #f8fafc;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 13px;
-      color: var(--muted);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     th, td {
-      padding: 10px 10px;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
       text-align: left;
     }
 
     th {
       background: #f8fafc;
-      color: var(--primary-dark);
       font-weight: 700;
     }
 
@@ -430,276 +463,273 @@
       overflow-x: auto;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    .error-msg {
-      color: var(--danger);
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 6px;
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 50;
     }
 
-    .modal-box {
-      background: #fff;
-      max-width: 500px;
+    .modal-card {
       width: 100%;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-      max-height: 88vh;
+      max-width: 520px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      max-height: 85vh;
       overflow-y: auto;
-    }
-
-    .modal-box h3 {
-      color: var(--primary-dark);
-      font-size: 19px;
-      margin-bottom: 10px;
     }
 
     .pin-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      background: #f8fafc;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
     }
 
     @media print {
-      .topbar, .no-print {
+      .no-print {
         display: none !important;
       }
       body {
         background: #fff;
+      }
+      .panel, .stat-card, .recipient-card {
+        box-shadow: none;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ১ম পেজ: শুধু FPI এবং FWA নির্বাচন -->
-  <div id="roleSelectScreen" class="login-wrapper">
-    <div class="login-card">
-      <span class="badge-gov">শ্যামনগর উপজেলা • কৈখালী ইউনিয়ন</span>
-      <h1>পরিবার পরিকল্পনা (ইনজেকটেবল) রিমাইন্ডার</h1>
-      <p class="subtitle">লগইন করার জন্য আপনার পদবী নির্বাচন করুন</p>
+  <div id="roleSelectScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-badge">কৈখালী ইউনিয়ন • পরিবার পরিকল্পনা</div>
+        <h1 class="auth-title">ইনজেকটেবল রিমাইন্ডার সিস্টেম</h1>
+        <p class="auth-subtitle">আপনার ভূমিকা নির্বাচন করে লগইন করুন</p>
+      </div>
 
-      <div class="role-choice-list">
-        <button type="button" class="role-btn primary-filled" onclick="openRoleLogin('INSPECTOR')">
-          <span>FPI (Admin)</span>
+      <div class="role-grid">
+        <button type="button" class="role-btn" onclick="openRoleLogin('INSPECTOR')">
+          <div>
+            <div class="role-btn-title">Admin Login (FPI)</div>
+            <div class="role-btn-desc">পরিবার পরিকল্পনা পরিদর্শক — সকল FWA ও গ্রহীতার সার্বিক তদারকি</div>
+          </div>
           <span>→</span>
         </button>
+
         <button type="button" class="role-btn" onclick="openRoleLogin('FWA')">
-          <span>FWA</span>
+          <div>
+            <div class="role-btn-title">FWA Login</div>
+            <div class="role-btn-desc">পরিবার কল্যাণ সহকারী — গ্রহীতা নিবন্ধন, ডোজ আপডেট ও রিমাইন্ডার</div>
+          </div>
           <span>→</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ২য় পেজ: FPI (Admin Login) অথবা FWA Login + PIN -->
-  <div id="roleLoginScreen" class="login-wrapper hidden">
-    <div class="login-card">
-      <span class="badge-gov">শ্যামনগর উপজেলা • কৈখালী ইউনিয়ন</span>
-      <h1 id="roleLoginTitle">লগইন</h1>
-      <p class="subtitle" id="roleLoginSubtitle">মোবাইল নম্বর এবং গোপন PIN দিন</p>
+  <div id="roleLoginScreen" class="auth-wrapper hidden">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-badge">নিরাপদ PIN লগইন</div>
+        <h2 id="roleLoginTitle" class="auth-title">লগইন</h2>
+        <p id="roleLoginSubtitle" class="auth-subtitle">মোবাইল নম্বর ও PIN দিন</p>
+      </div>
+
+      <div id="loginError" class="error-msg hidden"></div>
 
       <div class="form-group">
-        <label for="loginPhone">মোবাইল নম্বর (লগইন আইডি)</label>
-        <input type="tel" id="loginPhone" placeholder="যেমন: 01916918855" maxlength="15" />
+        <label for="loginPhone">মোবাইল নম্বর</label>
+        <input type="tel" id="loginPhone" placeholder="যেমন: 01910330878" autocomplete="username" />
       </div>
 
       <div class="form-group">
-        <label for="loginPin">PIN নম্বর</label>
-        <input type="password" id="loginPin" placeholder="আপনার PIN লিখুন" maxlength="8" />
-        <div id="loginError" class="error-msg hidden"></div>
+        <label for="loginPin">PIN</label>
+        <input type="password" id="loginPin" placeholder="আপনার PIN দিন" autocomplete="current-password" />
       </div>
 
-      <button type="button" class="btn btn-primary" onclick="handleLogin()">লগইন করুন</button>
-      <button type="button" class="btn btn-outline" style="width:100%; margin-top:10px;" onclick="backToRoleSelect()">← পেছনে ফিরে যান (FPI / FWA)</button>
+      <div style="display:flex; gap:8px; margin-top:16px;">
+        <button type="button" class="btn btn-outline" onclick="backToRoleSelect()">← পেছনে</button>
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="handleLogin()">লগইন করুন</button>
+      </div>
     </div>
   </div>
 
-  <!-- ৩য় পেজ: লগইনের পর মূল অ্যাপ (নাম ও পদবী প্রদর্শনসহ) -->
   <div id="appScreen" class="hidden">
-    <div class="topbar">
+    <header class="topbar no-print">
       <div class="topbar-inner">
         <div>
-          <h2>কৈখালী ইউনিয়ন — ইনজেকটেবল রিমাইন্ডার সিস্টেম</h2>
-          <div class="meta" id="userMeta"></div>
+          <div class="topbar-title">কৈখালী ইনজেকটেবল রিমাইন্ডার (৮৫–৯০ দিন)</div>
+          <div id="userMeta" class="topbar-meta"></div>
         </div>
-        <div class="topbar-actions no-print">
-          <button type="button" id="adminPinBtn" class="btn btn-outline btn-sm hidden" onclick="openAdminPinModal()">🔑 PIN পরিবর্তন (Admin)</button>
-          <button type="button" class="btn btn-warning btn-sm" onclick="openAlarmModal(true)">🔔 সকাল ৯:০০ AM অ্যালার্ম টেস্ট</button>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openAlarmModal(true)">🔔 ৮৫–৯০ দিন অ্যালার্ম</button>
+          <button id="adminPinBtn" type="button" class="btn btn-outline btn-sm hidden" onclick="openAdminPinModal()">🔐 PIN ব্যবস্থাপনা</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ প্রিন্ট</button>
           <button type="button" class="btn btn-danger btn-sm" onclick="logout()">লগআউট</button>
         </div>
       </div>
-    </div>
+    </header>
 
-    <div class="container">
-      <div class="panel no-print" style="padding: 12px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-        <div style="font-size:14px;">
+    <main class="container">
+      <div class="sim-bar no-print">
+        <div style="font-size:13px;">
           <strong>কার্যকর তারিখ:</strong> <span id="activeDateDisplay"></span>
-          <span style="color:var(--muted); font-size:12px;">(৮৫–৯০ তম দিনের রিমাইন্ডার যাচাই করতে তারিখ পরিবর্তন করতে পারেন)</span>
+          <span style="color:var(--muted);">• সকাল ৯:০০ টায় স্বয়ংক্রিয় রিমাইন্ডার চেক সক্রিয়</span>
         </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <input type="date" id="simDateInput" onchange="changeSimDate(this.value)" style="width:auto; padding:6px 10px; font-size:13px;" />
+        <div class="sim-controls">
+          <label for="simDateInput" style="margin:0; font-size:12px;">তারিখ টেস্ট:</label>
+          <input type="date" id="simDateInput" onchange="changeSimDate(this.value)" />
           <button type="button" class="btn btn-outline btn-sm" onclick="resetSimDate()">আজকের তারিখ</button>
         </div>
       </div>
 
       <div id="alertBanner" class="alert-banner hidden">
-        <h3>⏰ সকাল ৯:০০ টার রিমাইন্ডার: ৮৫ থেকে ৯০ তম দিনে অবস্থানরত গ্রহীতাগণ</h3>
+        <div class="alert-banner-title">⏰ আজকের ইনজেকটেবল রিমাইন্ডার (৮৫ থেকে ৯০ তম দিন)</div>
         <ul id="alertList" class="alert-list"></ul>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="label">মোট নিবন্ধিত গ্রহীতা</div>
-          <div class="value" id="statTotal">0</div>
+          <div class="stat-label">মোট নিবন্ধিত গ্রহীতা</div>
+          <div id="statTotal" class="stat-value">0</div>
         </div>
         <div class="stat-card">
-          <div class="label">৮৫–৯০ তম দিন (রিমাইন্ডার চালু)</div>
-          <div class="value" id="statDue" style="color: var(--accent);">0</div>
+          <div class="stat-label">রিমাইন্ডার (৮৫–৯০ দিন)</div>
+          <div id="statDue" class="stat-value" style="color:var(--warn);">0</div>
         </div>
         <div class="stat-card">
-          <div class="label">৯০ দিন অতিক্রান্ত (বিলম্বিত)</div>
-          <div class="value" id="statOverdue" style="color: var(--danger);">0</div>
+          <div class="stat-label">৯০ দিন অতিক্রান্ত</div>
+          <div id="statOverdue" class="stat-value" style="color:var(--danger);">0</div>
         </div>
         <div class="stat-card">
-          <div class="label">নির্ধারিত সময়ের মধ্যে (০–৮৪ দিন)</div>
-          <div class="value" id="statSafe" style="color: var(--success);">0</div>
+          <div class="stat-label">স্বাভাবিক (০–৮৪ দিন)</div>
+          <div id="statSafe" class="stat-value" style="color:var(--ok);">0</div>
         </div>
       </div>
 
-      <div id="inspectorPanel" class="panel hidden">
-        <h3>📊 পরিবার পরিকল্পনা পরিদর্শক মনিটরিং ড্যাশবোর্ড (সকল FWA)</h3>
+      <section id="inspectorPanel" class="panel hidden">
+        <h2 class="panel-title">FWA ভিত্তিক সার্বিক পর্যবেক্ষণ (FPI ড্যাশবোর্ড)</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>ক্রম</th>
-                <th>পরিবার কল্যাণ সহকারীর নাম</th>
-                <th>মোবাইল নম্বর</th>
+                <th>#</th>
+                <th>FWA নাম</th>
+                <th>মোবাইল</th>
                 <th>মোট গ্রহীতা</th>
-                <th>৮৫–৯০ দিন রিমাইন্ডার</th>
-                <th>৯০+ দিন বিলম্বিত</th>
+                <th>৮৫–৯০ দিন</th>
+                <th>৯০+ দিন</th>
               </tr>
             </thead>
             <tbody id="inspectorTableBody"></tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      <div class="main-grid">
-        <div id="registrationPanel" class="panel no-print">
-          <h3>➕ নতুন ইনজেকটেবল গ্রহীতা নিবন্ধন</h3>
-          <form id="regForm" onsubmit="addRecipient(event)">
+      <section id="registrationPanel" class="panel no-print">
+        <h2 class="panel-title">নতুন ইনজেকটেবল গ্রহীতা নিবন্ধন</h2>
+        <form id="regForm" onsubmit="addRecipient(event)">
+          <div class="form-grid">
             <div class="form-group">
-              <label for="coupleNo">১. দম্পতি নম্বর *</label>
-              <input type="text" id="coupleNo" required placeholder="যেমন: KKH-101" />
+              <label for="coupleNo">দম্পতি নম্বর *</label>
+              <input type="text" id="coupleNo" required placeholder="যেমন: 1024" />
             </div>
             <div class="form-group">
-              <label for="recName">২. নাম *</label>
+              <label for="recName">গ্রহীতার নাম *</label>
               <input type="text" id="recName" required placeholder="গ্রহীতার পূর্ণ নাম" />
             </div>
             <div class="form-group">
-              <label for="husbandName">৩. স্বামীর নাম *</label>
+              <label for="husbandName">স্বামীর নাম *</label>
               <input type="text" id="husbandName" required placeholder="স্বামীর পূর্ণ নাম" />
             </div>
             <div class="form-group">
-              <label for="village">৪. গ্রাম *</label>
-              <input type="text" id="village" required placeholder="কৈখালী ইউনিয়নের গ্রামের নাম" />
-            </div>
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="injDate">৫. প্রয়োগের তারিখ *</label>
-                <input type="date" id="injDate" required />
-              </div>
-              <div class="form-group">
-                <label for="childrenCount">৭. সন্তান সংখ্যা *</label>
-                <input type="number" id="childrenCount" min="0" max="15" required placeholder="যেমন: 2" />
-              </div>
+              <label for="village">গ্রাম *</label>
+              <input type="text" id="village" required placeholder="গ্রামের নাম" />
             </div>
             <div class="form-group">
-              <label for="recPhone">৬. মোবাইল নম্বর *</label>
+              <label for="injDate">ইনজেকশন প্রয়োগের তারিখ *</label>
+              <input type="date" id="injDate" required />
+            </div>
+            <div class="form-group">
+              <label for="recPhone">মোবাইল নম্বর *</label>
               <input type="tel" id="recPhone" required placeholder="01XXXXXXXXX" />
             </div>
-            <button type="submit" class="btn btn-primary">নিবন্ধন সংরক্ষণ করুন</button>
-          </form>
+            <div class="form-group">
+              <label for="childrenCount">সন্তান সংখ্যা *</label>
+              <input type="number" id="childrenCount" min="0" max="20" required value="1" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">💾 তথ্য সংরক্ষণ ও সিঙ্ক করুন</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">গ্রহীতা তালিকা ও ডোজ ট্র্যাকার</h2>
+
+        <div class="filter-bar no-print">
+          <input type="text" id="searchInput" placeholder="নাম, স্বামী, দম্পতি নং, গ্রাম বা ফোন খুঁজুন..." oninput="renderApp()" />
+          <select id="statusFilter" onchange="renderApp()">
+            <option value="ALL">সকল অবস্থা</option>
+            <option value="DUE_85_90">রিমাইন্ডার (৮৫–৯০ দিন)</option>
+            <option value="OVERDUE">৯০ দিন অতিক্রান্ত</option>
+            <option value="SAFE">স্বাভাবিক (০–৮৪ দিন)</option>
+          </select>
+          <select id="fwaFilter" class="hidden" onchange="renderApp()">
+            <option value="ALL">সকল FWA</option>
+          </select>
         </div>
 
-        <div class="panel">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-            <h3 style="margin:0; border:none; padding:0;">📋 ইনজেকটেবল গ্রহীতার তালিকা</h3>
-          </div>
-
-          <div class="filter-bar no-print">
-            <input type="text" id="searchInput" oninput="renderApp()" placeholder="নাম, দম্পতি নং, গ্রাম বা মোবাইল দিয়ে খুঁজুন..." style="flex:1; min-width:200px;" />
-            <select id="statusFilter" onchange="renderApp()" style="width:auto;">
-              <option value="ALL">সকল গ্রহীতা</option>
-              <option value="DUE_85_90">৮৫–৯০ তম দিন (রিমাইন্ডার)</option>
-              <option value="OVERDUE">৯০ দিন অতিক্রান্ত</option>
-              <option value="SAFE">০–৮৪ দিন (স্বাভাবিক)</option>
-            </select>
-            <select id="fwaFilter" onchange="renderApp()" style="width:auto;" class="hidden">
-              <option value="ALL">সকল FWA</option>
-            </select>
-          </div>
-
-          <div id="recipientList"></div>
-        </div>
-      </div>
-    </div>
+        <div id="recipientList" class="recipient-list"></div>
+      </section>
+    </main>
   </div>
 
-  <!-- অ্যালার্ম মডাল -->
-  <div id="alarmModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3 style="color: var(--accent);">🔔 সকাল ৯:০০ AM নোটিফিকেশন অ্যালার্ট</h3>
-      <p style="font-size:14px; color:var(--muted); margin-bottom:12px;">
-        ইনজেকটেবল প্রয়োগের <strong>৮৫ তম দিন থেকে ৯০ তম দিন</strong> পর্যন্ত প্রতিদিন সকাল ৯:০০ টায় নিচের গ্রহীতাদের জন্য রিমাইন্ডার প্রদর্শিত হয়:
-      </p>
-      <div id="alarmModalContent" style="max-height:240px; overflow-y:auto; margin-bottom:16px; font-size:14px;"></div>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-primary" style="width:auto;" onclick="closeAlarmModal()">ঠিক আছে, বুঝেছি</button>
+  <div id="alarmModal" class="modal-backdrop hidden no-print">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:17px;">🔔 ৮৫–৯০ তম দিনের রিমাইন্ডার তালিকা</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAlarmModal()">✕ বন্ধ</button>
       </div>
+      <div id="alarmModalContent"></div>
     </div>
   </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-  <!-- শুধু Admin (FPI)-এর জন্য PIN পরিবর্তন মডাল -->
-  <div id="adminPinModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3>🔑 PIN ব্যবস্থাপনা (শুধুমাত্র Admin / FPI)</h3>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-        সবার আলাদা PIN সংরক্ষিত আছে। শুধুমাত্র আপনি এখান থেকে যেকোনো কারও PIN পরিবর্তন করতে পারবেন।
-      </p>
-      <div id="adminPinList"></div>
-      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminPinModal()">বন্ধ করুন</button>
-      </div>
-    </div>
-  </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyB1l93hiL1afMVSmaUX3t8NROEgl7PLZwE",
+      authDomain: "kaikhali-fp-reminder-35c1a.firebaseapp.com",
+      projectId: "kaikhali-fp-reminder-35c1a",
+      storageBucket: "kaikhali-fp-reminder-35c1a.firebasestorage.app",
+      messagingSenderId: "885346132225",
+      appId: "1:885346132225:web:71bd942d0657eedb4dbb00",
+      measurementId: "G-SMB6BSBY3J"
+    };
 
-  <script>
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const recipientsCol = collection(db, "recipients");
+    const usersCol = collection(db, "users");
+
     const DEFAULT_USERS = [
       { phone: "01916918855", name: "মোঃ আবু মুছা হায়দার", role: "INSPECTOR", designation: "পরিবার পরিকল্পনা পরিদর্শক (FPI / এডমিন)", pin: "1234" },
       { phone: "01910330878", name: "ইয়াসমিন আরা পারভীন", role: "FWA", designation: "পরিবার কল্যাণ সহকারী (FWA)", pin: "1111" },
@@ -712,38 +742,12 @@
     const STORAGE_KEY = "kaikhali_fp_injectable_v1";
 
     let USERS = [];
-
-    electedRole = null;
+    let recipientsCache = [];
+    let unsubscribeRecipients = null;
+    let selectedRole = null;
     let currentUser = null;
     let simDateStr = getTodayISO();
     let lastNotifiedKey = "";
-
-    function loadUsersFromStorage() {
-      try {
-        const raw = localStorage.getItem(USERS_STORAGE_KEY);
-        if (!raw) {
-          USERS = DEFAULT_USERS.map(u => ({ ...u }));
-          localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(USERS));
-          return;
-        }
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          USERS = parsed;
-        } else {
-          USERS = DEFAULT_USERS.map(u => ({ ...u }));
-        }
-      } catch (e) {
-        USERS = DEFAULT_USERS.map(u => ({ ...u }));
-      }
-    }
-
-    function saveUsersToStorage() {
-      try {
-        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(USERS));
-      } catch (e) {
-        console.error("Failed to save users:", e);
-      }
-    }
 
     function getTodayISO() {
       const now = new Date();
@@ -753,82 +757,15 @@
       return `${y}-${m}-${d}`;
     }
 
-    function daysOffsetISO(offsetDays) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
-    function seedInitialData() {
+    function saveLocalRecipients(list) {
       try {
-        const existing = localStorage.getItem(STORAGE_KEY);
-        if (existing) return;
-
-        const sampleData = [
-          {
-            id: "rec-1",
-            fwaPhone: "01910330878",
-            coupleNo: "KKH-01",
-            name: "রোকেয়া বেগম",
-            husbandName: "আব্দুল করিম",
-            village: "পূর্ব কৈখালী",
-            injectionDate: daysOffsetISO(-87),
-            phone: "01711000011",
-            childrenCount: 2,
-            doseCount: 1,
-            history: [daysOffsetISO(-87)]
-          },
-          {
-            id: "rec-2",
-            fwaPhone: "01721514699",
-            coupleNo: "KKH-02",
-            name: "সালমা খাতুন",
-            husbandName: "রফিকুল ইসলাম",
-            village: "দক্ষিণ কৈখালী",
-            injectionDate: daysOffsetISO(-85),
-            phone: "01811000022",
-            childrenCount: 1,
-            doseCount: 2,
-            history: [daysOffsetISO(-175), daysOffsetISO(-85)]
-          },
-          {
-            id: "rec-3",
-            fwaPhone: "01914611751",
-            coupleNo: "KKH-03",
-            name: "নাজমা আক্তার",
-            husbandName: "মশিউর রহমান",
-            village: "উত্তর কৈখালী",
-            injectionDate: daysOffsetISO(-30),
-            phone: "01911000033",
-            childrenCount: 2,
-            doseCount: 1,
-            history: [daysOffsetISO(-30)]
-          },
-          {
-            id: "rec-4",
-            fwaPhone: "01741535017",
-            coupleNo: "KKH-04",
-            name: "তাসলিমা খাতুন",
-            husbandName: "সাইফুল ইসলাম",
-            village: "পশ্চিম কৈখালী",
-            injectionDate: daysOffsetISO(-92),
-            phone: "01611000044",
-            childrenCount: 3,
-            doseCount: 1,
-            history: [daysOffsetISO(-92)]
-          }
-        ];
-
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(sampleData));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
       } catch (e) {
-        console.error("Seed error:", e);
+        console.error("Local cache error:", e);
       }
     }
 
-    function getRecipients() {
+    function loadLocalRecipients() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         return raw ? JSON.parse(raw) : [];
@@ -837,15 +774,74 @@
       }
     }
 
-    function saveRecipients(list) {
+    function saveLocalUsers(list) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(list));
       } catch (e) {
-        alert("ডেটা সংরক্ষণ করা যায়নি।");
+        console.error("Local users save error:", e);
       }
     }
 
-    function openRoleLogin(role) {
+    function loadLocalUsers() {
+      try {
+        const raw = localStorage.getItem(USERS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_USERS.map(u => ({ ...u }));
+    }
+
+    async function loadUsersFromCloud() {
+      USERS = loadLocalUsers();
+      try {
+        const snap = await getDocs(usersCol);
+        if (snap.empty) {
+          for (const u of DEFAULT_USERS) {
+            await setDoc(doc(db, "users", u.phone), u);
+          }
+          USERS = DEFAULT_USERS.map(u => ({ ...u }));
+        } else {
+          const cloudUsers = [];
+          snap.forEach(d => cloudUsers.push(d.data()));
+          if (cloudUsers.length > 0) {
+            USERS = cloudUsers;
+          }
+        }
+        saveLocalUsers(USERS);
+      } catch (err) {
+        console.warn("Firestore users fallback to local:", err);
+      }
+    }
+
+    function startRecipientsRealtimeSync() {
+      recipientsCache = loadLocalRecipients();
+      if (typeof unsubscribeRecipients === "function") {
+        unsubscribeRecipients();
+      }
+      try {
+        unsubscribeRecipients = onSnapshot(recipientsCol, (snapshot) => {
+          const list = [];
+          snapshot.forEach(item => {
+            list.push({ id: item.id, ...item.data() });
+          });
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          recipientsCache = list;
+          saveLocalRecipients(list);
+          if (currentUser) {
+            renderApp();
+            checkMorningReminder();
+          }
+        }, (err) => {
+          console.warn("Realtime listener fallback:", err);
+        });
+      } catch (err) {
+        console.warn("Snapshot setup error:", err);
+      }
+    }
+
+    window.openRoleLogin = function(role) {
       selectedRole = role;
       document.getElementById("roleSelectScreen").classList.add("hidden");
       document.getElementById("roleLoginScreen").classList.remove("hidden");
@@ -858,16 +854,16 @@
       document.getElementById("loginPhone").value = "";
       document.getElementById("loginPin").value = "";
       document.getElementById("loginError").classList.add("hidden");
-    }
+    };
 
-    function backToRoleSelect() {
+    window.backToRoleSelect = function() {
       selectedRole = null;
       document.getElementById("roleLoginScreen").classList.add("hidden");
       document.getElementById("roleSelectScreen").classList.remove("hidden");
-    }
+    };
 
-    function handleLogin() {
-      loadUsersFromStorage();
+    window.handleLogin = async function() {
+      await loadUsersFromCloud();
       const phoneInput = document.getElementById("loginPhone").value.trim();
       const pinInput = document.getElementById("loginPin").value.trim();
       const errEl = document.getElementById("loginError");
@@ -910,21 +906,26 @@
 
       document.getElementById("simDateInput").value = simDateStr;
       document.getElementById("injDate").value = getTodayISO();
+      startRecipientsRealtimeSync();
       renderApp();
       checkMorningReminder();
-    }
+    };
 
-    function logout() {
+    window.logout = function() {
       currentUser = null;
       selectedRole = null;
+      if (typeof unsubscribeRecipients === "function") {
+        unsubscribeRecipients();
+        unsubscribeRecipients = null;
+      }
       document.getElementById("appScreen").classList.add("hidden");
       document.getElementById("roleLoginScreen").classList.add("hidden");
       document.getElementById("roleSelectScreen").classList.remove("hidden");
-    }
+    };
 
-    function openAdminPinModal() {
+    window.openAdminPinModal = async function() {
       if (!currentUser || currentUser.role !== "INSPECTOR") return;
-      loadUsersFromStorage();
+      await loadUsersFromCloud();
       const container = document.getElementById("adminPinList");
       container.innerHTML = USERS.map((u, idx) => `
         <div class="pin-row">
@@ -939,9 +940,9 @@
         </div>
       `).join("");
       document.getElementById("adminPinModal").classList.remove("hidden");
-    }
+    };
 
-    function saveSinglePin(index) {
+    window.saveSinglePin = async function(index) {
       if (!currentUser || currentUser.role !== "INSPECTOR") return;
       const input = document.getElementById(`pinInput_${index}`);
       const newPin = input.value.trim();
@@ -950,29 +951,34 @@
         return;
       }
       USERS[index].pin = newPin;
-      saveUsersToStorage();
+      saveLocalUsers(USERS);
+      try {
+        await setDoc(doc(db, "users", USERS[index].phone), { pin: newPin }, { merge: true });
+      } catch (err) {
+        console.warn("PIN cloud sync issue:", err);
+      }
       alert(`${USERS[index].name}-এর নতুন PIN সংরক্ষণ করা হয়েছে।`);
-    }
+    };
 
-    function closeAdminPinModal() {
+    window.closeAdminPinModal = function() {
       document.getElementById("adminPinModal").classList.add("hidden");
-    }
+    };
 
-    function changeSimDate(val) {
+    window.changeSimDate = function(val) {
       if (!val) return;
       simDateStr = val;
       lastNotifiedKey = "";
       renderApp();
       checkMorningReminder();
-    }
+    };
 
-    function resetSimDate() {
+    window.resetSimDate = function() {
       simDateStr = getTodayISO();
       document.getElementById("simDateInput").value = simDateStr;
       lastNotifiedKey = "";
       renderApp();
       checkMorningReminder();
-    }
+    };
 
     function calcDaysElapsed(injDateStr, refDateStr) {
       const a = new Date(injDateStr + "T00:00:00");
@@ -991,67 +997,80 @@
       }
     }
 
-    function addRecipient(e) {
+    window.addRecipient = async function(e) {
       e.preventDefault();
       if (!currentUser || currentUser.role !== "FWA") return;
 
-      const coupleNo = document.getElementById("coupleNo").value.trim();
-      const name = document.getElementById("recName").value.trim();
-      const husbandName = document.getElementById("husbandName").value.trim();
-      const village = document.getElementById("village").value.trim();
-      const injectionDate = document.getElementById("injDate").value;
-      const phone = document.getElementById("recPhone").value.trim();
-      const childrenCount = parseInt(document.getElementById("childrenCount").value, 10);
-
-      const list = getRecipients();
-      list.unshift({
+      const newRecord = {
         id: "rec-" + Date.now(),
+        createdAt: Date.now(),
         fwaPhone: currentUser.phone,
-        coupleNo,
-        name,
-        husbandName,
-        village,
-        injectionDate,
-        phone,
-        childrenCount,
+        coupleNo: document.getElementById("coupleNo").value.trim(),
+        name: document.getElementById("recName").value.trim(),
+        husbandName: document.getElementById("husbandName").value.trim(),
+        village: document.getElementById("village").value.trim(),
+        injectionDate: document.getElementById("injDate").value,
+        phone: document.getElementById("recPhone").value.trim(),
+        childrenCount: parseInt(document.getElementById("childrenCount").value, 10),
         doseCount: 1,
-        history: [injectionDate]
-      });
+        history: [document.getElementById("injDate").value]
+      };
 
-      saveRecipients(list);
+      recipientsCache = [newRecord, ...recipientsCache];
+      saveLocalRecipients(recipientsCache);
+      renderApp();
+
+      try {
+        await setDoc(doc(db, "recipients", newRecord.id), newRecord);
+      } catch (err) {
+        console.warn("Firestore save error:", err);
+      }
+
       document.getElementById("regForm").reset();
       document.getElementById("injDate").value = getTodayISO();
-      renderApp();
-      alert("নতুন ইনজেকটেবল গ্রহীতা সফলভাবে নিবন্ধন করা হয়েছে।");
-    }
+      alert("নতুন ইনজেকটেবল গ্রহীতা সফলভাবে নিবন্ধন ও সিঙ্ক করা হয়েছে।");
+    };
 
-    function markNextDose(id) {
-      const list = getRecipients();
-      const idx = list.findIndex(r => r.id === id);
+    window.markNextDose = async function(id) {
+      const idx = recipientsCache.findIndex(r => r.id === id);
       if (idx === -1) return;
 
       const doseDate = simDateStr;
-      list[idx].injectionDate = doseDate;
-      list[idx].doseCount = (list[idx].doseCount || 1) + 1;
-      list[idx].history = list[idx].history || [];
-      list[idx].history.push(doseDate);
+      const updated = {
+        ...recipientsCache[idx],
+        injectionDate: doseDate,
+        doseCount: (recipientsCache[idx].doseCount || 1) + 1,
+        history: [...(recipientsCache[idx].history || [recipientsCache[idx].injectionDate]), doseDate]
+      };
 
-      saveRecipients(list);
+      recipientsCache[idx] = updated;
+      saveLocalRecipients(recipientsCache);
       renderApp();
-    }
 
-    function deleteRecipient(id) {
+      try {
+        await setDoc(doc(db, "recipients", id), updated);
+      } catch (err) {
+        console.warn("Firestore dose update error:", err);
+      }
+    };
+
+    window.deleteRecipient = async function(id) {
       if (!confirm("আপনি কি এই গ্রহীতার তথ্য মুছে ফেলতে চান?")) return;
-      const list = getRecipients().filter(r => r.id !== id);
-      saveRecipients(list);
+      recipientsCache = recipientsCache.filter(r => r.id !== id);
+      saveLocalRecipients(recipientsCache);
       renderApp();
-    }
+
+      try {
+        await deleteDoc(doc(db, "recipients", id));
+      } catch (err) {
+        console.warn("Firestore delete error:", err);
+      }
+    };
 
     function getVisibleRecipients() {
-      const all = getRecipients();
       if (!currentUser) return [];
-      if (currentUser.role === "INSPECTOR") return all;
-      return all.filter(r => r.fwaPhone === currentUser.phone);
+      if (currentUser.role === "INSPECTOR") return recipientsCache;
+      return recipientsCache.filter(r => r.fwaPhone === currentUser.phone);
     }
 
     function getFwaName(phone) {
@@ -1059,7 +1078,7 @@
       return u ? u.name : phone;
     }
 
-    function renderApp() {
+    window.renderApp = function() {
       document.getElementById("activeDateDisplay").textContent = simDateStr;
       const baseList = getVisibleRecipients();
 
@@ -1100,11 +1119,10 @@
       }
 
       if (currentUser && currentUser.role === "INSPECTOR") {
-        const allRec = getRecipients();
         const fwas = USERS.filter(u => u.role === "FWA");
         const tbody = document.getElementById("inspectorTableBody");
         tbody.innerHTML = fwas.map((fwa, i) => {
-          const mine = allRec.filter(r => r.fwaPhone === fwa.phone);
+          const mine = recipientsCache.filter(r => r.fwaPhone === fwa.phone);
           const d85_90 = mine.filter(r => {
             const d = calcDaysElapsed(r.injectionDate, simDateStr);
             return d >= 85 && d <= 90;
@@ -1185,9 +1203,9 @@
           </div>
         `;
       }).join("");
-    }
+    };
 
-    function openAlarmModal(forceShow = false) {
+        window.openAlarmModal = function(forceShow = false) {
       const due = getVisibleRecipients().filter(r => {
         const d = calcDaysElapsed(r.injectionDate, simDateStr);
         return d >= 85 && d <= 90;
@@ -1206,11 +1224,11 @@
       if (forceShow || due.length > 0) {
         document.getElementById("alarmModal").classList.remove("hidden");
       }
-    }
+    };
 
-    function closeAlarmModal() {
+    window.closeAlarmModal = function() {
       document.getElementById("alarmModal").classList.add("hidden");
-    }
+    };
 
     function checkMorningReminder() {
       if (!currentUser) return;
@@ -1221,11 +1239,8 @@
         openAlarmModal(false);
       }
     }
-
     setInterval(checkMorningReminder, 30000);
-
-    loadUsersFromStorage();
-    seedInitialData();
+    loadUsersFromCloud();
   </script>
 </body>
 </html>
